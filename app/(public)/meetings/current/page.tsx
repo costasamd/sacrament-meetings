@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getMeetingByDate } from "@/lib/meeting-db";
-import { Suspense } from "react";
 
 export default async function CurrentMeetingPage() {
 
