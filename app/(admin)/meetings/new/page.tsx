@@ -1,3 +1,12 @@
+import MeetingForm from '../meeting-form';
+import { createMeeting } from '@/lib/actions';
+import { Suspense } from 'react';
+
+
 export default function NewMeetingPage() {
-  return <h2 className="text-2xl font-bold">Create Meeting — Coming in Week 04</h2>;
+  return(
+    <Suspense fallback={<p>Loading... </p>}>
+      <MeetingForm action={createMeeting} submitLabel="Create meeting" />;
+    </Suspense>
+  )
 }

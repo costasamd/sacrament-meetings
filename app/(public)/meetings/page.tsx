@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getMeetings, getMeetingsTotalPages } from "@/lib/meeting-db";
 import { MeetingSearch } from "@/components/MeetingSearch";
 import { Pagination } from "@/components/pagination";
+import Link from "next/link";
 
 type SearchParams = Promise<{query?: string; page?: string}>;
 
@@ -38,6 +39,12 @@ export default async function MeetingsPage({searchParams}: {searchParams: Search
     return (
         <div className="space-y-4">
             <h2 className="text-2xl font-bold text-slate-900">Sacrament Meeting</h2>
+            
+            <div className="space-y-4">
+                <Link href="/meetings/new" className="border rounded-md bg-blue-700 px-4 py-2 text-sm font-medium shadow-sm hover:bg-blue-800 focus:outline-none focus:ring-blue-600 focus:ring-offset-2">
+                Create Meeting
+                </Link>
+            </div>
             <Suspense>
                 <MeetingSearch />
             </Suspense>
